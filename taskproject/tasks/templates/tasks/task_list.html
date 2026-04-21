@@ -1,0 +1,16 @@
+<h1>Task List</h1>
+
+<p>Welcome {{ request.user.username }}</p>
+
+<a href="{% url 'logout' %}">Logout</a>
+<a href="{% url 'add_task' %}">Add Task</a>
+
+<ul>
+{% for task in tasks %}
+    <li>
+        {{ task.title }} - {{ task.description }}
+        <a href="{% url 'update_task' task.id %}">Edit</a>
+        <a href="{% url 'delete_task' task.id %}">Delete</a>
+    </li>
+{% endfor %}
+</ul>
